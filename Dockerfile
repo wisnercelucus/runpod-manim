@@ -17,7 +17,7 @@ RUN apt-get update -q && apt-get install -y -q --no-install-recommends \
 
 RUN python3 -m venv /root/manim-venv \
  && /root/manim-venv/bin/pip install --no-cache-dir "manimgl==1.7.2" "setuptools<80" pydub scipy pyyaml \
- && /root/manim-venv/bin/pip show manimgl | head -2 && test -x /root/manim-venv/bin/manimgl
+ && test -x /root/manim-venv/bin/manimgl && /root/manim-venv/bin/python -c "import importlib.metadata as m; print('manimgl', m.version('manimgl'))"
 
 # Studio fonts (all SIL Open Font License): Inter, JetBrains Mono, Newsreader, Caveat
 COPY fonts/*.ttf /usr/share/fonts/truetype/studio/
